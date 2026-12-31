@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="gpuflight-games" content="gf-d4qvgx5g2a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Skies</title>
+<link rel="icon" href="data:,">
+<style>
+  * { margin: 0; box-sizing: border-box }
+  html, body { height: 100%; overflow: hidden; background: #1a1730; color: #fff6ea; font: 500 16px/1.4 "Segoe UI", system-ui, sans-serif; user-select: none }
+  canvas { display: block; width: 100vw; height: 100vh }
+  .over { position: fixed; pointer-events: none; text-shadow: 0 1px 10px rgba(20, 10, 40, .55); opacity: 0; transition: opacity 1.2s }
+  .ready .over { opacity: 1 }
+  #title { left: 32px; top: 24px; font-size: 26px; font-weight: 650; letter-spacing: -.02em }
+  #lights { right: 32px; top: 26px; font-size: 20px; font-variant-numeric: tabular-nums }
+  #lights b { font-size: 26px; font-weight: 650 } #lights i { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 50%; background: #ffc977; box-shadow: 0 0 14px 4px rgba(255, 180, 90, .75) }
+  #hint { left: 0; right: 0; bottom: 26px; text-align: center; opacity: 0 } .ready #hint { opacity: .85 }
+  #quality { right: 32px; bottom: 26px; font-size: 13px } .ready #quality { opacity: .6 }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(#1a1b46, #6d3a62 70%, #d9774c); font-size: 20px; transition: opacity 1.4s; pointer-events: none } .ready #loading { opacity: 0 }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="title" class="over">Lantern Skies</div>
+<div id="lights" class="over"><i></i><b id="count">0</b> lights</div>
+<div id="hint" class="over">Press a key or click to fly</div>
+<div id="quality" class="over">Q: high quality</div>
+<div id="loading">Raising the islands</div>
+<script src="game.js"></script>
+</body>
+</html>
