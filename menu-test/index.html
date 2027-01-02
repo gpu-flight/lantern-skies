@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="gpuflight-games" content="gf-kcjquh9z8u">
+<meta name="robots" content="noindex">
+<title>Cube Fields</title>
+<link rel="icon" href="data:,">
+<style>
+  * { margin: 0; box-sizing: border-box }
+  html, body { height: 100%; overflow: hidden; background: #121728; color: #f4f1ea; font: 500 17px/1.45 "Segoe UI", system-ui, sans-serif }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh }
+  .menu { position: fixed; inset: 0; display: grid; place-content: center; justify-items: stretch; gap: 14px; text-align: center }
+  .menu > * { width: 340px } h1 { font-size: 52px; letter-spacing: -.02em; margin-bottom: 10px; line-height: 1 }
+  input, button { font: inherit; padding: 13px 16px; border-radius: 8px; border: 1px solid #55607e }
+  input { background: #1b2238; color: inherit } button { background: #f0a04b; border-color: #f0a04b; color: #1b1408; font-weight: 650; cursor: pointer }
+  button.quiet { background: #232c47; border-color: #55607e; color: inherit } button:disabled { opacity: .45; cursor: default }
+  #score { position: fixed; left: 28px; top: 22px; font-size: 22px } [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="menu" id="first">
+  <h1>Cube Fields</h1>
+  <input id="name" placeholder="Your pilot name" maxlength="16" autocomplete="off">
+  <button id="play" disabled>Play</button>
+  <button id="how" class="quiet">How to play</button>
+  <p id="rules" hidden>Steer with the arrow keys and stay above the cubes.</p>
+</div>
+<div class="menu" id="second" hidden>
+  <h1>Choose a flight</h1>
+  <button id="online" class="quiet">Online with friends</button>
+  <button id="solo">Solo flight</button>
+</div>
+<div class="menu" id="waiting" hidden><p>Waiting for other players…</p></div>
+<div id="score" hidden></div>
+<script src="scene.js"></script>
+<script>
+  // A start menu like those that many small web games have: a name that must be typed, and a second choice of which one leads nowhere.
+  const at = (id) => document.getElementById(id), show = (id) => { for (const each of ['first', 'second', 'waiting']) at(each).hidden = each !== id }
+  const game = scene(at('canvas'))
+  at('name').oninput = () => { at('play').disabled = at('name').value.trim().length < 2 }
+  at('how').onclick = () => { at('rules').hidden = !at('rules').hidden }
+  at('play').onclick = () => show('second')
+  at('online').onclick = () => show('waiting')
+  at('solo').onclick = () => {
+    show(''); game.start(); at('score').hidden = false
+    const began = performance.now(), pilot = at('name').value.trim()
+    setInterval(() => { at('score').textContent = `${pilot}: ${Math.floor((performance.now() - began) / 100)} m` }, 100)
+  }
+</script>
+</body>
+</html>

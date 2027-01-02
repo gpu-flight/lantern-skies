@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="gpuflight-games" content="gf-kcjquh9z8u">
+<meta name="robots" content="noindex">
+<title>Cube Fields, drawn menu</title>
+<link rel="icon" href="data:,">
+<style>* { margin: 0 } html, body { height: 100%; overflow: hidden; background: #121728 } canvas { position: fixed; inset: 0; width: 100vw; height: 100vh }</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<canvas id="over"></canvas>
+<script src="../scene.js"></script>
+<script>
+  // The same game with a menu that is only painted: the page holds no button and no field. First PLAY, then the space bar.
+  const over = document.getElementById('over'), pen = over.getContext('2d'), game = scene(document.getElementById('canvas'))
+  let stage = 'menu', began = 0
+  const box = (row) => ({ x: innerWidth / 2 - 150, y: innerHeight * .55 + row * 76, w: 300, h: 60 })
+  const inside = (e, b) => e.clientX >= b.x && e.clientX <= b.x + b.w && e.clientY >= b.y && e.clientY <= b.y + b.h
+  over.addEventListener('pointerdown', (e) => { if (stage === 'menu' && inside(e, box(0))) stage = 'ready' })
+  addEventListener('keydown', (e) => { if (stage === 'ready' && e.code === 'Space') { stage = 'play'; began = performance.now(); game.start() } })
+  function button(row, text, back, ink) {
+    const b = box(row); pen.fillStyle = back; pen.fillRect(b.x, b.y, b.w, b.h)
+    pen.fillStyle = ink; pen.font = '650 24px "Segoe UI", sans-serif'; pen.fillText(text, innerWidth / 2, b.y + 38)
+  }
+  function paint(now) {
+    over.width = innerWidth; over.height = innerHeight; pen.textAlign = 'center'; pen.fillStyle = '#f4f1ea'
+    if (stage !== 'play') { pen.font = '700 76px "Segoe UI", sans-serif'; pen.fillText('CUBE FIELDS', innerWidth / 2, innerHeight * .36) }
+    if (stage === 'menu') { button(0, 'PLAY', '#f0a04b', '#1b1408'); button(1, 'SETTINGS', '#232c47', '#f4f1ea') }
+    if (stage === 'ready') { pen.font = '600 30px "Segoe UI", sans-serif'; pen.fillText('Press SPACE to take off', innerWidth / 2, innerHeight * .6) }
+    if (stage === 'play') { pen.textAlign = 'left'; pen.font = '500 22px "Segoe UI", sans-serif'; pen.fillText(`${Math.floor((now - began) / 100)} m`, 28, 40) }
+    requestAnimationFrame(paint)
+  }
+  requestAnimationFrame(paint)
+</script>
+</body>
+</html>
